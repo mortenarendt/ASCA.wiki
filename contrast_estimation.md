@@ -48,4 +48,4 @@ rescont = ASCAcontrast(res1,1);
 plotASCAcontrast(rescont);
 ```
 
-![picture](contrast_estimation_images/figure_0.eps)
+![picture](contrast_estimation_images/figure_0.png)
