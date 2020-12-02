@@ -34,10 +34,8 @@ opt.showtable = 1;
 res1= ASCAcat(x,D,M,{'Enzyme','Hops'}, opt);
 ```
 
+![picture](getting_started_images/figure_0.png)
 
-%![/Users/mortenarendtrasmussen/Dropbox/Backup/MyDocumentsOnC/MATLAB/mytools/ASCA_wiki/ASCA.wiki/getting_started_images/figure_0.png
-](getting_started_images//Users/mortenarendtrasmussen/Dropbox/Backup/MyDocumentsOnC/MATLAB/mytools/ASCA_wiki/ASCA.wiki/getting_started_images/figure_0.png
-)
 
 # Plot the model
 
@@ -53,8 +51,4 @@ subplot(2,2,4);
 plotASCAloads(res1,2,lgX.label{2})
 ```
 
-
-%![/Users/mortenarendtrasmussen/Dropbox/Backup/MyDocumentsOnC/MATLAB/mytools/ASCA_wiki/ASCA.wiki/getting_started_images/figure_1.eps
-](getting_started_images//Users/mortenarendtrasmussen/Dropbox/Backup/MyDocumentsOnC/MATLAB/mytools/ASCA_wiki/ASCA.wiki/getting_started_images/figure_1.eps
-)
-
+![picture](getting_started_images/figure_1.eps)
