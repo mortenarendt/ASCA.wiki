@@ -1,49 +1,60 @@
-\>0 \>0
+# Getting started
 
-Getting started {#getting-started .unnumbered}
-===============
 
 download the github repo and place it on your path
 
-\>0
 
-Simple two-factor example {#simple-two-factor-example .unnumbered}
--------------------------
+# Simple two-factor example
 
+```matlab:Code
 load('/Users/mortenarendtrasmussen/Dropbox/Backup/MyDocumentsOnC/MATLAB/mytools/ASCA/data/BeerData.mat')
 
-x = myscale(lgX.data); D = \[lgX.class1,1' lgX.class1,2'\];
+x = myscale(lgX.data);
+D = [lgX.class{1,1}' lgX.class{1,2}'];
+```
 
-\>0
+# MODEL
 
-MODEL {#model .unnumbered}
------
+```matlab:Code
+M = [1 0; 0 1]; % additive model
+```
 
-M = \[1 0; 0 1\];
+# ASCA settings
 
-\>0
+```matlab:Code
+plotit=0;
+opt = ASCAcat('options');
+opt.nperm = 1000;
+opt.showtable = 1;
+```
 
-ASCA settings {#asca-settings .unnumbered}
--------------
+# Compute ASAC model
 
-plotit=0; opt = ASCAcat('options'); opt.nperm = 1000; opt.showtable = 1;
+```matlab:Code
+res1= ASCAcat(x,D,M,{'Enzyme','Hops'}, opt);
+```
 
-\>0
 
-Compute ASAC model {#compute-asac-model .unnumbered}
-------------------
+%![/Users/mortenarendtrasmussen/Dropbox/Backup/MyDocumentsOnC/MATLAB/mytools/ASCA_wiki/ASCA.wiki/getting_started_images/figure_0.png
+](getting_started_images//Users/mortenarendtrasmussen/Dropbox/Backup/MyDocumentsOnC/MATLAB/mytools/ASCA_wiki/ASCA.wiki/getting_started_images/figure_0.png
+)
 
-res1= ASCAcat(x,D,M,'Enzyme','Hops', opt);
+# Plot the model
 
-![image](figure_0.png){width="\\ifdim\\linewidth>56.196688409433015em 56.196688409433015em\\else\\linewidth\\fi"}
+```matlab:Code
+figure
+subplot(2,2,1);
+plotASCAscores(res1,1)
+subplot(2,2,2);
+plotASCAscores(res1,2)
+subplot(2,2,3);
+plotASCAloads(res1,1,lgX.label{2}) 
+subplot(2,2,4);
+plotASCAloads(res1,2,lgX.label{2})
+```
 
-\>0
 
-Plot the model {#plot-the-model .unnumbered}
---------------
+%![/Users/mortenarendtrasmussen/Dropbox/Backup/MyDocumentsOnC/MATLAB/mytools/ASCA_wiki/ASCA.wiki/getting_started_images/figure_1.eps
+](getting_started_images//Users/mortenarendtrasmussen/Dropbox/Backup/MyDocumentsOnC/MATLAB/mytools/ASCA_wiki/ASCA.wiki/getting_started_images/figure_1.eps
+)
 
-figure subplot(2,2,1); plotASCAscores(res1,1) subplot(2,2,2);
-plotASCAscores(res1,2) subplot(2,2,3); plotASCAloads(res1,1,lgX.label2)
-subplot(2,2,4); plotASCAloads(res1,2,lgX.label2)
-
-![image](figure_1.eps){width="\\ifdim\\linewidth>56.196688409433015em 56.196688409433015em\\else\\linewidth\\fi"}
