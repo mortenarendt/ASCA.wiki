@@ -51,4 +51,4 @@ subplot(2,2,4);
 plotASCAloads(res1,2,lgX.label{2})
 ```
 
-![picture](getting_started_images/figure_1.eps)
+![picture](getting_started_images/figure_1.png)
